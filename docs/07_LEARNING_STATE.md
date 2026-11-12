@@ -29,8 +29,7 @@ Update **every week**, at the end of the session. Be brutally honest — an infl
 
 ---
 
-## Current state — last updated: **Week 7 end (Nov 2026)**
-
+## Current state — last updated: **Week 8, Session 1 (Nov 2026)** — Gate + full pass baaki
 ### Foundations (Track 0)
 | Skill | Level | Notes |
 |---|---|---|
@@ -42,15 +41,15 @@ Update **every week**, at the end of the session. Be brutally honest — an infl
 | Auth (JWT/OAuth/API keys) | 🟡 | Bearer token flow clear (Clerk secret → user → session → JWT → header, curl se verify). Clerk internals aur OAuth abhi nahi. |
 | Webhooks | 🟠 | Vionaut has one (Clerk→Svix); mechanism unclear |
 | SQL | 🟡 | SELECT/JOIN/GROUP BY, 3 TekPOS Prisma queries raw SQL mein compare kiye. Gap: indexes ka hands-on, query plans. |
-| Database concepts (indexes, transactions, ACID) | 🟡 | `$transaction` ka purpose clear (BEGIN/COMMIT/ROLLBACK). Indexes, ACID, N+1 conceptually covered, hands-on nahi. |
+| Database concepts (indexes, transactions, ACID) | 🟡 | `$transaction` ka purpose clear (BEGIN/COMMIT/ROLLBACK). Interactive transaction ka default timeout 5000 ms — debugger se andar rukne pe expire hoti hai (Week 8). Indexes, ACID, N+1 conceptually covered, hands-on nahi. |
 | Docker | 🟡 | Image vs container vs volume clear. Compose + named volume + `pg_dumpall` hands-on kiya. |
 | Linux / servers / SSH | 🟠 | Concepts clear (`authorized_keys`, `known_hosts`, `systemctl`, `rwx`). Hands-on SSH pending — no server to practice on. |
 | Networking (ports, TCP, DNS) | 🟠 | |
 | How programs run (process/thread/memory) | 🟠 | |
 | Concurrency vs parallelism | 🟠 | |
 | Testing (unit/integration, pytest) | 🔴 | |
-| Debugging with a debugger | 🟠 | VS Code debugger se merge sort ke 4 bugs. Real Vionaut/TekPOS bug pending (Week 8). |
-| Reading stack traces | 🟠 | |
+| Debugging with a debugger | 🟠 | VS Code: breakpoint, F10, Continue, Variables, Call Stack, Debug Console, logpoint. TekPOS ka planted bug (purchase return, galat variable) pakda, `git diff` se verify. Har step guided tha — solo bug baaki, tab 🟡. |
+| Reading stack traces | 🟠 | Prisma error mein "kahan" (file:line:col) aur "kyun" (message) alag padh leta hai. Gap: code bug vs environment side effect (timeout) alag kaise pakdein. |
 | Security / secrets management | 🟡 | Uses `.env`; no threat model |
 
 ### Languages
@@ -125,3 +124,4 @@ Update **every week**, at the end of the session. Be brutally honest — an infl
 | Week 5 | Docker | 🟠 → 🟡 | docker-compose.yml from scratch, named volume, pg_dumpall — image/container/volume fark clear |
 | Week 6 | Security / secrets | 🟠 → 🟡 | L9 crypto concepts + SSH key pair ko TLS (Week 3) se connect kiya |
 | Week 7 | Debugging | 🔴 → 🟠 | VS Code debugger se merge sort ke 4 bugs, breakpoints + Variables + Call Stack |
+| Week 8 | Debugging | 🟠 | TekPOS ka real-code bug breakpoint + logpoint se pakda, `git diff` se match kiya. Level wahi, solo run baaki. |

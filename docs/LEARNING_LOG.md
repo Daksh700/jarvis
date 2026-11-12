@@ -124,3 +124,41 @@ UTF-8 mein ek surprise tha. Pehle socha tha ki 'A' aur 'अ' dono ek character h
 Exercises bhi kiye — merge sort ko VS Code debugger se step-through kiya aur 4 bugs fix kiye (breakpoints, Variables panel, Call Stack sab use kiya). `python3 -m http.server 4444` chalaya, `lsof -i:4444` se PID dhundha, `kill` se band kiya. Linux "everything is a file" concept practically samjha — network socket bhi file hai, isliye `lsof` (list open files) usse dhundh leta hai.
 
 Crash Course CS ke 7 episodes dekhe — Binary/Numbers, RAM, CPU, CPU Instructions, OS, Storage, aur Advanced CPU. Sabse kaam ki cheezein: RAM aur CPU ka connection (Fetch-Decode-Execute cycle, clock), OS ka kaam (multitasking, virtual memory, memory protection), aur pipelining (ek clock cycle mein ek instruction complete — Fetch/Decode/Execute parallel chalte hain alag instructions pe). Cache bhi samjha — CPU ke paas thoda fast RAM hota hai, cache hit = fast, cache miss = RAM jaao slow.
+
+---
+
+## Week 8, Session 1 — Nov 2026
+
+**Debugging: Julia Evans posts + Real bug on TekPOS**
+
+**Julia Evans ke posts padhe:** "A debugging manifesto", "Tips for analyzing logs". Key ideas jo yaad rahenge: (1) *Inspect, don't squash* — bug ko samjho pehle, fix karne mein mat daudo. (2) *It's probably your code* — 95% baar problem apne code mein hoti hai, library ya OS mein nahi. (3) *There's always a reason* — random nahi lagta, reason dhundhte raho. (4) Logs mein: request ID se filter karo, pehla error dhundho (baaki cascade hote hain), suspicious error purana bhi ho sakta hai. Ye cheezein is session ke bug mein directly kaam aayi — Claude Code ke galat assumptions (`port 3000`, `.id`, `/inventory` route) curl se pakde, aur "it's probably your code" wali baat yaad rahi jab timeout aaya.
+
+**Bug:** TekPOS `purchaseReturns` controller mein planted bug debug kiya (Claude Code ne daala). `processPurchaseReturn` function, `apps/backend/src/controllers/purchaseReturns.controller.ts`, line 254 pe `tx.inventoryItem.updateMany()` ke `decrement` mein galat variable tha: `originalLine.quantity` (= 10, purchase ki original quantity) ki jagah `returnItem.quantity` (= 2) hona chahiye tha.
+
+**Prediction (debugger se pehle):** 20 kg stock tha, 2 kg return karna tha — expected result 18. Socha tha ki decrement mein return wali quantity jaayegi. Galat assumption: code return quantity uthayega, asli mein `originalLine` (purchase line) ki quantity ja rahi thi.
+
+**Debugger ne kya dikhaya:** Line 251 pe logpoint lagaya (line 254 wala `updateMany` ke upar, jo `$transaction` ke andar hai line 205 se). Logpoint ne Decimal objects chhaape — `originalLine.quantity` = `{s:1, e:1, d:[...]}` (= 10), `returnItem.quantity` = `{s:1, e:0, d:[...]}` (= 2). Wahan saaf dikha ki galat value ja rahi thi. `git diff main` se confirm hua: `decrement: originalLine.quantity` tha, `returnItem.quantity` hona chahiye tha.
+
+**Tools used:** Breakpoint (line 188, transaction se pehle), F10 (step over), ▶ Continue, Variables panel (`originalLine`, `purchaseReturn.returnItems`, `alreadyReturned`, `eligible`), Call Stack, Debug Console, logpoint (line 251), `psql` se DB check, `curl` se requests.
+
+**Stack trace padhna:** Error message do cheezein batata hai. "Kahan fata" = `purchaseReturns.controller.ts:251:32` (file, line, column). "Kyun fata" = `Transaction already closed... 5000 ms... 103494 ms`. Par is case mein "kyun" ki wajah code bug nahi thi — woh mera khud ka breakpoint tha. Main `$transaction` (line 205) ke andar line 251 wale breakpoint pe ruka tha, Prisma ka 5 sec timeout ho gaya, isliye transaction expire ho gayi. Asli bug alag tha (galat variable line 254 pe), timeout side effect tha debugger pause ka.
+
+**$transaction aur debugger:** `prisma.$transaction` ke andar breakpoint lagao aur zyada der ruko — transaction timeout ho jaati hai (default 5000 ms), update chalta hi nahi. Isliye `$transaction` ke andar logpoint better hai — program ruke bina value print ho jaati hai. `console.log` code mein permanently rehta hai, production mein bhi chalega; logpoint VS Code ka feature hai, code touch nahi karta, sirf local session mein kaam karta hai.
+
+**Minimal reproduction:** Bug trigger karne ke liye ye steps zaroori nikle: login → supplier banao → purchase banao → purchase process → return banao → return process → inventory check. Purchase process skip nahi ho sakta — `createPurchaseReturn` mein purchase ke `processed` hone ka check hai (code mein dekha), isliye return record tab hi banta hai. Final inventory check bhi zaroori hai — bug silent hai (`200 OK` return karta hai), galat deduction sirf DB check karne se dikha. Supplier wala step "setup" tha — shayad purana supplier reuse ho sakta tha, test nahi kiya.
+
+**Logging levels:** Railway (production) logs mein `INFO` level dikhta hai; `debug` level aam taur pe production mein off rakhte hain kyunki noise bahut hoti hai. Levels ka fayda: filter karo — sirf `error` dekhna ho toh sirf woh dikhe, baaki noise nahi. `console.log` = koi level nahi, hamesha print hoga.
+
+**Prisma Decimal:** Variables panel mein quantities Decimal objects dikhe — `{s:1, e:1, d:[...]}` format. Yeh Prisma ka apna type hai JavaScript floating point precision problems avoid karne ke liye (money aur quantities ke liye). Plain number se directly compare nahi kar sakte.
+
+**Claude Code ke galat assumptions (curl se pakde):** Supplier response mein id `.supplier.id` mein tha, `.id` mein nahi. `/inventory/:id` route exist nahi karta (`Cannot GET`). Port 3000 bola tha, actual port 4000 tha. Lesson: response shape assume mat karo, actual response dekho.
+
+**Vionaut + R21:** Clerk Development instance explore kiya — 3 webhook endpoints dikhe: production (Disabled), staging (Enabled), ngrok (Disabled). Claude Code ne is instance mein ek throwaway test user banaya tha. Staging webhook enabled tha — `user.created` event staging ko ja sakta tha, check nahi kiya. Revert ke waqt Clerk user delete nahi kiya gaya.
+
+**Abhi bhi confusing:**
+- Prisma Decimal ka `{s, e, d}` format — in fields ka actual matlab kya hai?
+- Stack trace mein "kyun" ka fark — real code bug vs environment side effect (timeout) — dono error message mein kaafi similar lagte hain, alag kaise pakdein confidently?
+
+**Cleanup ho gaya:** TekPOS debugging branch delete, `git checkout main`, `docker compose down` — sab kiya.
+
+**Slip:** Phase Gate agle weekend pe. Is hafte infra setup, Vionaut revert, aur debugging session mein gaya.

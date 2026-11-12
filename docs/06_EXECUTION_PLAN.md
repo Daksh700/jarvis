@@ -87,11 +87,11 @@
 - [x] Update `07_LEARNING_STATE.md`
 
 ## Week 8 — Testing & debugging + GATE
-- [ ] Julia Evans debugging posts
+- [x] Julia Evans debugging posts
 - [x] Missing Semester **2026 L4**: Debugging and Profiling (if not watched in Week 7 — covers debuggers, profiling)
-- [~] Learn a real debugger (VS Code breakpoints or `pdb`)
-- [ ] **Deliverable:** debug one real Vionaut or TekPOS bug using a debugger, zero print statements
-- [ ] Can do: read a stack trace to the right line, build a minimal reproduction, explain logging levels vs print
+- [x] Learn a real debugger (VS Code breakpoints or `pdb`)
+- [x] **Deliverable:** debug one real Vionaut or TekPOS bug using a debugger, zero print statements
+- [~] Can do: read a stack trace to the right line, build a minimal reproduction, explain logging levels vs print
 - [ ] 🚩 **PHASE GATE:** take 30 lines Claude wrote for Vionaut/TekPOS. Annotate every line: understood / not understood. If >30% is "not understood," repeat the weakest week before Phase 0.
 - [ ] Update `07_LEARNING_STATE.md` — full pass over every skill
 
@@ -206,4 +206,4 @@
 
 | Week | Planned | What happened | Recovered? |
 |---|---|---|---|
-| | | | |
+| 8 | Debugging deliverable + Gate | Pehla attempt (Vionaut) revert karna pada, deliverable TekPOS pe hua. Gate agle weekend pe. | Pending (Gate) |

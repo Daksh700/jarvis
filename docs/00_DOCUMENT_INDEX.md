@@ -8,8 +8,8 @@
 
 > **Phase:** -1 (Foundations)
 > **Week:** 8 of 8
-> **Active doc:** `06_EXECUTION_PLAN.md` → Week 8 (Testing & debugging + GATE)
-> **Next gate:** Week 8 — can read Claude-written code and mark understood vs not understood
+> **Active doc:** `06_EXECUTION_PLAN.md` → Week 8 (debugging deliverable done, GATE pending)
+> **Next gate:** Week 8 — 30 lines Claude-written code, understood vs not understood (agle weekend)
 > **Repo:** `/Users/dakshgoel/Desktop/jarvis` · public from day one
 
 *Update the four lines above every week. This is the only part of this file that changes often.*
