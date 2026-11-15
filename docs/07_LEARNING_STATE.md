@@ -29,7 +29,7 @@ Update **every week**, at the end of the session. Be brutally honest — an infl
 
 ---
 
-## Current state — last updated: **Week 8, Session 1 (Nov 2026)** — Gate + full pass baaki
+## Current state — last updated: **Week 8, Gate (15 Nov 2026)** — Gate pass, full pass done
 ### Foundations (Track 0)
 | Skill | Level | Notes |
 |---|---|---|
@@ -38,10 +38,10 @@ Update **every week**, at the end of the session. Be brutally honest — an infl
 | Git — daily commands | 🟡 | add/commit/push/branch/merge comfortable. Relative refs (`HEAD^`, `HEAD~3`) clear. |
 | Git — mental model | 🟡 | Commits as snapshots+pointers, branches as pointers clear. `reflog` vs `git log` understood. Rebase mental model solid. Still shaky: merge conflicts in complex scenarios. |
 | HTTP / REST | 🟡 | Status codes, headers, CORS clear (Vionaut endpoints curl se dekhe). Idempotency vague. |
-| Auth (JWT/OAuth/API keys) | 🟡 | Bearer token flow clear (Clerk secret → user → session → JWT → header, curl se verify). Clerk internals aur OAuth abhi nahi. |
+| Auth (JWT/OAuth/API keys) | 🟡 | Bearer token flow clear (Clerk secret → user → session → JWT → header, curl se verify). Clerk internals aur OAuth abhi nahi. Login (bcrypt compare + JWT) aur Bearer header check sahi padhe (Gate, Wk8). |
 | Webhooks | 🟠 | Vionaut has one (Clerk→Svix); mechanism unclear |
 | SQL | 🟡 | SELECT/JOIN/GROUP BY, 3 TekPOS Prisma queries raw SQL mein compare kiye. Gap: indexes ka hands-on, query plans. |
-| Database concepts (indexes, transactions, ACID) | 🟡 | `$transaction` ka purpose clear (BEGIN/COMMIT/ROLLBACK). Interactive transaction ka default timeout 5000 ms — debugger se andar rukne pe expire hoti hai (Week 8). Indexes, ACID, N+1 conceptually covered, hands-on nahi. |
+| Database concepts (indexes, transactions, ACID) | 🟡 | `$transaction` ka purpose clear (BEGIN/COMMIT/ROLLBACK). Interactive transaction ka default timeout 5000 ms — debugger se andar rukne pe expire hoti hai (Week 8). Indexes, ACID, N+1 conceptually covered, hands-on nahi.  `tx` (interactive transaction ka client) Gate mein miss hua, Tutor mein clear.|
 | Docker | 🟡 | Image vs container vs volume clear. Compose + named volume + `pg_dumpall` hands-on kiya. |
 | Linux / servers / SSH | 🟠 | Concepts clear (`authorized_keys`, `known_hosts`, `systemctl`, `rwx`). Hands-on SSH pending — no server to practice on. |
 | Networking (ports, TCP, DNS) | 🟠 | |
@@ -50,12 +50,13 @@ Update **every week**, at the end of the session. Be brutally honest — an infl
 | Testing (unit/integration, pytest) | 🔴 | |
 | Debugging with a debugger | 🟠 | VS Code: breakpoint, F10, Continue, Variables, Call Stack, Debug Console, logpoint. TekPOS ka planted bug (purchase return, galat variable) pakda, `git diff` se verify. Har step guided tha — solo bug baaki, tab 🟡. |
 | Reading stack traces | 🟠 | Prisma error mein "kahan" (file:line:col) aur "kyun" (message) alag padh leta hai. Gap: code bug vs environment side effect (timeout) alag kaise pakdein. |
+| Reading code Claude wrote | 🟡 | Gate (Wk8): 30 lines mein 6 N (20%), pass. Simple handlers (null check, early return, query, 401/404) sahi padhe. Gaps: tokens skip (`?.`, `!`, `tx`) aur 3 galat beliefs. Self-score 0 N tha, real 6 N: "U" likhne ki feeling aur asli samajh match nahi karte. Unknown helper pe guess karne ki jagah F12 / hover use karna hai. |
 | Security / secrets management | 🟡 | Uses `.env`; no threat model |
 
 ### Languages
 | Skill | Level | Notes |
 |---|---|---|
-| JavaScript / TypeScript | 🟡 | Ships React Native + Express; learned path-following with AI help |
+| JavaScript / TypeScript | 🟡 | Ships React Native + Express; learned path-following with AI help  Gate (Wk8): `?.`, non-null `!`, `Promise<void>`, Node server mein `async` ka matlab — ye gaps the, Tutor mein clear kiye, solo test baaki. |
 | React / React Native | 🟡 | Vionaut is live on Play Store |
 | Python | 🔴 | |
 | Async Python | 🔴 | |
@@ -101,7 +102,11 @@ Update **every week**, at the end of the session. Be brutally honest — an infl
 *Living list. Add the moment something doesn't land; remove when it clicks. The Tutor Chat should attack this list first.*
 - Thread ka fatal crash poore process ko kab girata hai (memory shared hai)
 - Blocking call mein wo *thread* block hota hai jisne call kiya, CPU nahi
-
+- Prisma `Decimal` object (`{s,e,d}`) kya hota hai, JSON mein string kyun
+- Code bug vs environment side effect (jaise timeout) alag kaise pakdein
+- Minimal reproduction khud nahi banayi (Tutor-guided), spaced review baaki
+- Node server mein `async/await` (event loop) — Tutor ne samjhaya, khud explain karna baaki
+- Tenant-scoping wala Prisma wrapper aur `getAuth` ka return object — F12 / hover se khud trace karna baaki
 
 ---
 
@@ -125,3 +130,4 @@ Update **every week**, at the end of the session. Be brutally honest — an infl
 | Week 6 | Security / secrets | 🟠 → 🟡 | L9 crypto concepts + SSH key pair ko TLS (Week 3) se connect kiya |
 | Week 7 | Debugging | 🔴 → 🟠 | VS Code debugger se merge sort ke 4 bugs, breakpoints + Variables + Call Stack |
 | Week 8 | Debugging | 🟠 | TekPOS ka real-code bug breakpoint + logpoint se pakda, `git diff` se match kiya. Level wahi, solo run baaki. |
+| Week 8 | Reading Claude-written code | — → 🟡 | Gate: 30 lines mein 6 N. Galat beliefs pakdi (guess vs asli), F12/hover se dekhna seekha. |

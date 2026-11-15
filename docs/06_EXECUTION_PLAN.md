@@ -86,14 +86,14 @@
 - [x] **Deliverable:** LEARNING_LOG entry — process vs thread, blocking vs non-blocking, concurrency vs parallelism, UTF-8
 - [x] Update `07_LEARNING_STATE.md`
 
-## Week 8 — Testing & debugging + GATE
-- [x] Julia Evans debugging posts
-- [x] Missing Semester **2026 L4**: Debugging and Profiling (if not watched in Week 7 — covers debuggers, profiling)
-- [x] Learn a real debugger (VS Code breakpoints or `pdb`)
-- [x] **Deliverable:** debug one real Vionaut or TekPOS bug using a debugger, zero print statements
-- [~] Can do: read a stack trace to the right line, build a minimal reproduction, explain logging levels vs print
-- [ ] 🚩 **PHASE GATE:** take 30 lines Claude wrote for Vionaut/TekPOS. Annotate every line: understood / not understood. If >30% is "not understood," repeat the weakest week before Phase 0.
-- [ ] Update `07_LEARNING_STATE.md` — full pass over every skill
+## Week 8 — Testing & debugging + GATE ✅
+- [x] Julia Evans debugging posts (manifesto, tips for analyzing logs, what does debugging a program look like)
+- [x] Missing Semester **2026 L4**: Debugging and Profiling (watched Week 7)
+- [x] Learn a real debugger (VS Code breakpoints, F10, Variables, Call Stack, Debug Console, logpoint)
+- [x] **Deliverable:** debug one real Vionaut or TekPOS bug using a debugger, zero print statements — TekPOS purchase-return bug (planted by Claude Code, not organic)
+- [~] Can do: stack trace ka sahi line tak ✅, logging levels vs print ✅, minimal reproduction (Tutor-guided, khud test nahi kiya — spaced review Week 9 mein)
+- [x] 🚩 **PHASE GATE:** 30 lines annotate kiye — 6 not understood / 30 (20%, limit 30%). **Pass.** (15 Nov 2026)
+- [x] Update `07_LEARNING_STATE.md` — full pass over every skill
 
 ---
 
@@ -104,6 +104,7 @@
 - [ ] Install `uv`, understand venvs
 - [ ] **Deliverable:** `uv init` inside existing `jarvis` repo (repo Week 1 mein ban chuka hai), first Python commit
 - [x] Add `08_CLAUDE.md` + `09_PROJECT_RULES.md` to repo root
+- [ ] Spaced review (~20 min, pehle session mein): minimal reproduction khud banao, Node mein `async/await` 3 lines mein bina dekhe likho
 
 ## Week 10 — Python data & files
 - [ ] Automate the Boring Stuff Ch. 4–6 (lists, dicts, strings)
@@ -206,4 +207,4 @@
 
 | Week | Planned | What happened | Recovered? |
 |---|---|---|---|
-| 8 | Debugging deliverable + Gate | Pehla attempt (Vionaut) revert karna pada, deliverable TekPOS pe hua. Gate agle weekend pe. | Pending (Gate) |
+| 8 | Debugging deliverable + Gate | Pehla attempt (Vionaut) revert karna pada, deliverable TekPOS pe hua. Gate agle weekend (15 Nov) hua, pass. | Yes |

@@ -162,3 +162,21 @@ Crash Course CS ke 7 episodes dekhe — Binary/Numbers, RAM, CPU, CPU Instructio
 **Cleanup ho gaya:** TekPOS debugging branch delete, `git checkout main`, `docker compose down` — sab kiya.
 
 **Slip:** Phase Gate agle weekend pe. Is hafte infra setup, Vionaut revert, aur debugging session mein gaya.
+
+---
+
+## Week 8, Session 2 — Nov 2026
+
+**Phase Gate: Code Reading**
+
+30 lines ka TekPOS code padha — 6 chunks of 5 lines each, ek sitting mein, bina help ke. Har line "U" (understood) ya "N" (not understood) mark kiya. Self-score: 0 N — sab samajh aa gaya laga. Claude ne check kiya — actual score: 6 N / 30 (20%). Pass hai (threshold 9 N tha), lekin self-score aur actual score mein gap tha.
+
+**Jo nahi samjha tha:**
+- Optional chaining (`?.`) — `auth?.startsWith(...)` type syntax
+- Non-null assertion (`!`) — TypeScript ka compile-time operator
+- Transaction variable (`tx`) — `$transaction` ke andar special client
+- Async in a Node server — event loop ka role, single thread mein concurrent requests
+- Tenant-scoping wala Prisma wrapper — middleware jo har query mein filter inject karta hai
+- Auth object — `getAuth(req)` kya return karta hai exactly
+
+**Sabse bada lesson:** "U" likhna aur actually samajhna alag cheez hai. Familiar lagta hai matlab samjha — ye assumption galat hai. Aage se koi naya function mile toh F12 ya hover se definition dekho, guess mat karo.
