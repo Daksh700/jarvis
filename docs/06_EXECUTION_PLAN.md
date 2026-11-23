@@ -99,12 +99,12 @@
 
 # PHASE 0 — PYTHON + THE AGENT LOOP (Weeks 9–14, ~30 hrs)
 
-## Week 9 — Python basics + repo init
-- [ ] Automate the Boring Stuff Part I, Ch. 1–3
-- [ ] Install `uv`, understand venvs
-- [ ] **Deliverable:** `uv init` inside existing `jarvis` repo (repo Week 1 mein ban chuka hai), first Python commit
+## Week 9 — Python basics + repo init ✅
+- [x] Automate the Boring Stuff Part I, Ch. 1–3
+- [x] Install `uv`, understand venvs
+- [x] **Deliverable:** `uv init` inside existing `jarvis` repo (repo Week 1 mein ban chuka hai), first Python commit — ho gaya (23 Nov 2026): `uv init`, `even.py`, `.gitignore` mein `.venv` aur `__pycache__`
 - [x] Add `08_CLAUDE.md` + `09_PROJECT_RULES.md` to repo root
-- [ ] Spaced review (~20 min, pehle session mein): minimal reproduction khud banao, Node mein `async/await` 3 lines mein bina dekhe likho
+- [x] Spaced review (~20 min, pehle session mein): minimal reproduction khud banao, Node mein `async/await` 3 lines mein bina dekhe likho
 
 ## Week 10 — Python data & files
 - [ ] Automate the Boring Stuff Ch. 4–6 (lists, dicts, strings)

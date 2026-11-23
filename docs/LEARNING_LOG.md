@@ -180,3 +180,29 @@ Crash Course CS ke 7 episodes dekhe — Binary/Numbers, RAM, CPU, CPU Instructio
 - Auth object — `getAuth(req)` kya return karta hai exactly
 
 **Sabse bada lesson:** "U" likhna aur actually samajhna alag cheez hai. Familiar lagta hai matlab samjha — ye assumption galat hai. Aage se koi naya function mile toh F12 ya hover se definition dekho, guess mat karo.
+
+---
+
+## Week 9 Complete — Nov 2026
+
+**Async/await review + minimal repro + uv/venv + ABS Ch. 1–3 + pehla Python commit**
+
+**Spaced review (async/await):** Sprint chat ne pehla attempt reject kiya. Code mein `const user = await user.id(...)` tha, jo `ReferenceError` deta (variable ko usi line mein use kar raha tha jahan ban raha tha), aur explanation mein blocking aur thread pool ulta bola tha. Tutor chat mein `readFileSync` vs `readFile` ka order (`1`, result, `2` vs `1`, `2`, result) khud samjhaya, aur 50 users ke saath `readFileSync` ka scene bola ("baaki 49 ruk jaayenge"). Phir `await` ke experiment mein prediction galat nikli (socha `1, 2, 3`, aaya `1, 3, 2`) kyunki "function block hota hai" bola tha. Fix ye samajh ke hua ki `await` pe **function pause hota hai, Node nahi**, isliye bahar ka `console.log("3")` chal jaata hai. Ek aur galti pakdi: socha tha 1 sec event loop ginta hai. Asliyat mein timer background ko jaata hai, khatam hone pe signal queue mein aata hai, loop use uthata hai, aur `f` wahin se resume hota hai. `console.log` queue mein jaata hi nahi, seedha chalta hai. Fix kiya hua code (`const result = await ...` ke saath) chalaya, `3` pehle aur `done` baad mein aaya.
+
+**Minimal reproduction (solo):** Week 8 wale TekPOS bug (`originalLine.quantity` vs `returnItem.quantity`) ko 10-line file mein utaara, bina Prisma, Express ya `tx` ke. Do galtiyan pakdi gayi: variable `decrement` ka naam galat tha (value naya stock thi, ghatane wali amount nahi), aur rename ke baad `console.log(decrement)` mein purana naam reh gaya tha. Phir 18 aaya.
+
+**uv + venv:** Mental model Node se map kiya: venv = per-project `node_modules`, `pyproject.toml` = list, `uv.lock` = bill (exact versions + hashes), `.venv` commit nahi hota. Scratch folder mein `uv init` se sirf list bani, `uv add requests` se `.venv` aur lock ban gaya. `.venv` delete karke `uv run` chalaya toh khud wapas ban gaya. Dikha ki `requests` ke saath 4 sub-dependencies aati hain (certifi, idna, urllib3, charset-normalizer), jo lock mein exact versions ke saath bandh jaati hain. `pyproject.toml` mein `>=2.34.2` range hai, lock mein `2.34.2` exact.
+
+**ABS Ch. 1–3:** Type along kiya. Python `'42' + 3` pe `TypeError` deta hai jabki JS chupke se `"423"` bana deta (TekPOS ke bill mein ye bug production tak jaata). `input()` hamesha string return karta hai. Python mein `//` operator hai aur `/` hamesha float deta hai (`16 / 4` = `4.0`). `{ }` nahi hote, indentation hi block hai. `if/elif/else`, `and/or/not`, `for ... in range()`, `while`, `break` pakde. Even numbers print karne wala loop khud likha.
+
+**Deliverable (jarvis repo mein pehla Python commit):** `uv init` se `src/jarvis/`, `.python-version`, `pyproject.toml` bane, README touch nahi hua. `even.py` (khud ka loop) `uv run python even.py` se chalaya, 2 se 10 tak even numbers aaye aur `.venv` ban gaya. `.gitignore` mein `.venv` aur `__pycache__` jode, `git status` mein `.venv` nahi dikha, yaani ignore ho raha hai. Commit karne se pehle `git add .` nahi kiya, sirf Python ki files add kiye (`.gitignore`, `.python-version`, `even.py`, `pyproject.toml`, `uv.lock`, `src/`), taaki docs ke changes alag commit mein jaayein. `pyproject.toml` ka `authors` (naam + email) check kiya kyunki repo public hai. Commit ho gaya.
+
+**Ek surprise (`.DS_Store`):** `git status` mein `.DS_Store` modified dikha, matlab wo repo mein pehle se tracked tha. Mac ka junk file hai, repo mein nahi hona chahiye. Alag commit mein `git rm --cached` se untrack kiya aur `.gitignore` mein jodha. Lesson: `git status` ko sirf apni files ke liye mat padho, poori list dekho, kuch ajeeb ho toh rukkar pucho.
+
+**Abhi bhi confusing:**
+- `[build-system]` section (`uv_build`) ka matlab. Abhi zaroori nahi, par samajh nahi aaya.
+- `[project.scripts]` bas surface level pe: command ka naam function se jodta hai.
+- Event loop ko timer gintne wala maan lena ek baar galti hui thi. Recall pe dobara check karna hai.
+- Python mein indentation sirf chhote examples mein try ki hai, kisi badi file mein nahi.
+
+**Week 8 se connection:** Week 8 mein "Async in a Node server" wali confusion (event loop ka role, concurrent requests) ab kaafi close hui. 50 users + `readFileSync` ka example wahi cheez TekPOS ke server pe dikhata hai.

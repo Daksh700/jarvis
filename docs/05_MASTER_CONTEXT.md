@@ -1,5 +1,5 @@
 # JARVIS MASTER CONTEXT — Complete Workflow Reference
-**Owner:** Daksh Goel · **Last updated:** Aug 2026
+**Owner:** Daksh Goel · **Last updated:** Nov 2026
 **Purpose:** Single source of truth for the Jarvis Claude Desktop chat. Covers all project types, correct tool usage, deployment procedures, approval gates, and workflow steps. When in doubt about anything workflow-related, this document wins.
 
 ---
@@ -284,15 +284,15 @@ eas build:configure
 **Standing rule:** never accept code that can't be read and understood. Unreadable generated code is a learning ticket, not a completed task.
 
 **Phase -1 — Foundations (Weeks 1–8, ~40 hrs):**
-- Full syllabus: doc `JARVIS-02-LEARNING-PATH.md`, Track 0.
+- Full syllabus: doc `03_LEARNING_PATH.md`, Track 0.
 - Week 1 terminal · 2 git · 3 HTTP/APIs · 4 SQL · 5 Docker · 6 Linux/servers · 7 how programs run · 8 testing/debugging.
-- Primary resource: **MIT "The Missing Semester of Your CS Education"** (free, 11 lectures) — collapses ~half of Track 0.
+- Primary resource: **MIT "The Missing Semester of Your CS Education"** (2026 edition, 9 lectures, free) — collapses ~half of Track 0.
 - Every week ships a deliverable that touches Vionaut or TekPOS. This is technical-debt repayment, not school.
 - Gate: can read code Claude wrote and mark exactly which parts are understood vs not.
 
 **Phase 0 — Python + agent loop (Weeks 9–14):**
 - Python basics via *Automate the Boring Stuff* Part I (Ch. 1–6) → official tutorial → type hints + Pydantic → asyncio.
-- Python via `uv` (not pip). `uv venv && uv pip install`.
+- Python via `uv` (not pip). Project mode: `uv init`, `uv add <pkg>`, `uv run <file>`. `.venv` khud banta hai, commit nahi hota.
 - Week 13: Tier-0 AI reads, then write the raw agent loop yourself before any framework (~60 lines).
 - Two tools to start: `get_time`, `read_file`. Get the loop working, then add real tools.
 - Gate: can you explain the full tool-call cycle (request → tool_use stop → dispatch → tool_result → next request) without looking at code?
@@ -426,10 +426,10 @@ eas build:configure
 - **Production:** Stable, multiple tenants running Phases 1–3 features
 
 ### JARVIS
-- Status: Phase -1 (foundations) — not started as of Aug 2026
-- Learning curriculum: `JARVIS-02-LEARNING-PATH.md` v2 (recalibrated for beginner level)
-- Local path to be decided: `/Users/dakshgoel/Desktop/jarvis` (suggested)
-- Repo: public from day one (build-in-public series)
+- Status: Phase 0 (Python + agent loop), Week 9 complete (23 Nov 2026). Phase -1 gate passed 15 Nov 2026.
+- Learning curriculum: `03_LEARNING_PATH.md`
+- Local path: `/Users/dakshgoel/Desktop/jarvis`
+- Repo: public (build-in-public series)
 
 ---
 

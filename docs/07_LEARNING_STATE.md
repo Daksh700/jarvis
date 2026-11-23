@@ -29,13 +29,13 @@ Update **every week**, at the end of the session. Be brutally honest — an infl
 
 ---
 
-## Current state — last updated: **Week 8, Gate (15 Nov 2026)** — Gate pass, full pass done
+## Current state — last updated: **Week 9 (23 Nov 2026)** — Python shuru, async/await review done
 ### Foundations (Track 0)
 | Skill | Level | Notes |
 |---|---|---|
 | Terminal / shell | 🟡 | Pipes, redirection (`1>`/`2>`/`2>&1`), exit codes, `chmod`, `PATH` clear. Still shaky on: `PATH` modification. |
 | Bash scripting | 🟠 | Can read and write simple scripts. Knows `set -x`, `chmod +x`, `#!/bin/bash`. `status.sh` written and working. |
-| Git — daily commands | 🟡 | add/commit/push/branch/merge comfortable. Relative refs (`HEAD^`, `HEAD~3`) clear. |
+| Git — daily commands | 🟡 | add/commit/push/branch/merge comfortable. Relative refs (`HEAD^`, `HEAD~3`) clear. Wk9: sirf Python files selectively `git add` kiye (docs alag), `git status` poori list padhke `.DS_Store` tracked hona pakda aur `git rm --cached` se untrack kiya. |
 | Git — mental model | 🟡 | Commits as snapshots+pointers, branches as pointers clear. `reflog` vs `git log` understood. Rebase mental model solid. Still shaky: merge conflicts in complex scenarios. |
 | HTTP / REST | 🟡 | Status codes, headers, CORS clear (Vionaut endpoints curl se dekhe). Idempotency vague. |
 | Auth (JWT/OAuth/API keys) | 🟡 | Bearer token flow clear (Clerk secret → user → session → JWT → header, curl se verify). Clerk internals aur OAuth abhi nahi. Login (bcrypt compare + JWT) aur Bearer header check sahi padhe (Gate, Wk8). |
@@ -56,9 +56,9 @@ Update **every week**, at the end of the session. Be brutally honest — an infl
 ### Languages
 | Skill | Level | Notes |
 |---|---|---|
-| JavaScript / TypeScript | 🟡 | Ships React Native + Express; learned path-following with AI help  Gate (Wk8): `?.`, non-null `!`, `Promise<void>`, Node server mein `async` ka matlab — ye gaps the, Tutor mein clear kiye, solo test baaki. |
+| JavaScript / TypeScript | 🟡 | Ships React Native + Express; learned path-following with AI help  Gate (Wk8): `?.`, non-null `!`, `Promise<void>`, Node server mein `async` ka matlab — ye gaps the, Tutor mein clear kiye. Wk9: `await` pe function pause hota hai, Node nahi: ye khud explain kiya. Timer/Promise (`resolve`) ke andar kya hota hai, usme hint chahiye tha. |
 | React / React Native | 🟡 | Vionaut is live on Play Store |
-| Python | 🔴 | |
+| Python | 🟠 | Wk9: ABS Ch. 1–3 type along. `'42' + 3` TypeError (JS chupke `"423"` banata), `input()` hamesha string, `/` float aur `//` integer, indentation hi block hai, `if/elif/else`, `for ... in range()`, `while`, `break`. Even-numbers loop khud likha, `uv run` se chalaya. `uv` = `npm` jaisa, venv = per-project `node_modules`, `pyproject.toml` (list) vs `uv.lock` (exact versions), `.venv` commit nahi hota. Gap: badi file mein indentation, `[build-system]` aur `[project.scripts]` ka matlab. |
 | Async Python | 🔴 | |
 | Pydantic / type hints | 🔴 | |
 | Bash | 🟠 | |
@@ -104,9 +104,9 @@ Update **every week**, at the end of the session. Be brutally honest — an infl
 - Blocking call mein wo *thread* block hota hai jisne call kiya, CPU nahi
 - Prisma `Decimal` object (`{s,e,d}`) kya hota hai, JSON mein string kyun
 - Code bug vs environment side effect (jaise timeout) alag kaise pakdein
-- Minimal reproduction khud nahi banayi (Tutor-guided), spaced review baaki
-- Node server mein `async/await` (event loop) — Tutor ne samjhaya, khud explain karna baaki
+- Timer/Promise ke piche kaun kya karta hai (event loop ginta nahi, background timer ginta hai; `resolve` kya hai): hint se clear hua, bina hint ke dobara explain karna baaki
 - Tenant-scoping wala Prisma wrapper aur `getAuth` ka return object — F12 / hover se khud trace karna baaki
+- `pyproject.toml` ka `[build-system]` section (`uv_build`) aur `[project.scripts]`: abhi surface level
 
 ---
 
@@ -131,3 +131,4 @@ Update **every week**, at the end of the session. Be brutally honest — an infl
 | Week 7 | Debugging | 🔴 → 🟠 | VS Code debugger se merge sort ke 4 bugs, breakpoints + Variables + Call Stack |
 | Week 8 | Debugging | 🟠 | TekPOS ka real-code bug breakpoint + logpoint se pakda, `git diff` se match kiya. Level wahi, solo run baaki. |
 | Week 8 | Reading Claude-written code | — → 🟡 | Gate: 30 lines mein 6 N. Galat beliefs pakdi (guess vs asli), F12/hover se dekhna seekha. |
+| Week 9 | Python | 🔴 → 🟠 | ABS Ch. 1–3 type along, `uv` ko `npm` se map kiya, `even.py` khud likha aur `uv run` se chalaya, pehla Python commit. |
