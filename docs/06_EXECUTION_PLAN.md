@@ -109,7 +109,8 @@
 ## Week 10 — Python data & files
 - [ ] Automate the Boring Stuff Ch. 4–6 (lists, dicts, strings)
 - [ ] Official Python Tutorial (skim end-to-end)
-- [ ] **Deliverable:** script that parses Vionaut `docs/11_EXECUTION_PLAN.md` and prints task counts by status
+- [ ] **Deliverable:** script that parses JARVIS `docs/06_EXECUTION_PLAN.md` (this file) and prints task counts by status
+  - *Changed 1 Dec 2026:* the original target, Vionaut `docs/11_EXECUTION_PLAN.md`, was archived on 18 Nov. Vionaut is being rebuilt, and the old app moved to `~/Desktop/vionaut2`. This file has known markers and no R21 risk.
 
 ## Week 11 — Types, Pydantic, HTTP client
 - [ ] Pydantic docs — Concepts section

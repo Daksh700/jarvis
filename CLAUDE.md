@@ -46,7 +46,8 @@ Concretely:
 - **Layout:** `src/jarvis/{agent,tools,memory,interfaces}/`
 - **Tool design:** few and coarse, not many and fine. Descriptions are prompts — write them as such. Errors return actionable strings, never raw stack traces.
 - **Commits:** conventional commits (`feat:`, `fix:`, `docs:`, `chore:`)
-- **Branches:** `feat/<short-name>`; never commit directly to main
+- **Branches:** code goes on `feat/<short-name>`, never directly on main. Exception: docs-only commits (files under `docs/`, plus this `CLAUDE.md`) may go directly to main.
+- **Teaching beats brevity:** the rules in this file override any global "no over-explaining" instruction.
 
 ---
 
@@ -54,7 +55,7 @@ Concretely:
 
 Full table in `docs/05_MASTER_CONTEXT.md` §5. Inside this repo specifically:
 
-- `git push` to main → **ask first**
+- `git push` to main → **ask first**. Exception: `/wrap-week` may push its own docs-only commit.
 - Any command touching Vionaut or TekPOS files/DBs → **ask first**
 - Installing a new dependency → **mention it**, don't just add it
 - Anything that spends API credits in a loop → **ask first**

@@ -1,5 +1,11 @@
 # JARVIS — Automating *Your* Actual Workflow
 
+> ⚠️ **Pre-v2. Don't build from this doc yet (noted 1 Dec 2026).**
+> - §1–3, §7 and §9 describe the old workflow: the Desktop ↔ Claude Code ↔ ChatGPT copy-paste loop, Notion, and Hostinger/PM2.
+> - AI Dev Workflow v2 (19 Nov 2026) moved the whole dev loop inside Claude Code skills (`/clarify` → `/finalize` → `/part` → `/wrap`), so the "message bus" diagnosis in §1 no longer holds.
+> - Vionaut is being rebuilt from scratch in `~/Desktop/vionaut` (spec stage). The old live app is `~/Desktop/vionaut2`. Both share the Play account, Railway and MongoDB Atlas.
+> - **Phase 1 rescope is pending: Architecture chat ADR, Week 13.** See `DECISIONS.md`.
+
 This is the document Gemini couldn't write, because it didn't read what you do all day. Everything here is specific to Vionaut and TekPOS.
 
 ---

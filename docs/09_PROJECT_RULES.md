@@ -50,7 +50,7 @@ Agents fail silently. No traces means debugging blind.
 ## 3. The scope rules
 
 **R13 — Three-bucket discipline** (carried over from Vionaut).
-Every new idea goes to exactly one: **Now** (current phase) · **Next** (Ideas Chat parking lot) · **Never** (write it down, close it). Scope explosion is listed as a High risk in the PRD for a reason.
+Every new idea goes to exactly one: **Now** (current phase) · **Next** (`docs/IDEAS.md` parking lot) · **Never** (write it down, close it). Scope explosion is listed as a High risk in the PRD for a reason.
 
 **R14 — The utility test.**
 Every feature must answer: *does this save me time on Vionaut or TekPOS, or teach me something on the critical path?* If neither, it goes to Next.
