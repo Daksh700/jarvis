@@ -108,15 +108,15 @@
 
 ## Week 10 — Python data & files
 - [ ] Automate the Boring Stuff Ch. 4–6 (lists, dicts, strings)
-- [ ] Official Python Tutorial (skim end-to-end)
 - [ ] **Deliverable:** script that parses JARVIS `docs/06_EXECUTION_PLAN.md` (this file) and prints task counts by status
   - *Changed 1 Dec 2026:* the original target, Vionaut `docs/11_EXECUTION_PLAN.md`, was archived on 18 Nov. Vionaut is being rebuilt, and the old app moved to `~/Desktop/vionaut2`. This file has known markers and no R21 risk.
 
 ## Week 11 — Types, Pydantic, HTTP client
+- [ ] Official Python Tutorial (skim end-to-end) — moved from Week 10 (didn't fit the 5h blocks)
 - [ ] Pydantic docs — Concepts section
 - [ ] mypy cheat sheet
 - [ ] httpx basics
-- [ ] **Deliverable:** typed script hitting GitHub API for open PRs on both repos
+- [ ] **Deliverable:** typed script hitting GitHub API for open PRs on `Daksh700/jarvis` and `Daksh700/vionaut-app` (private repo, so read-only token from `.env`)
 
 ## Week 12 — asyncio
 - [ ] Using Asyncio in Python (Hattingh) — or asyncio docs + Real Python guide
