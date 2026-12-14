@@ -107,8 +107,8 @@
 - [x] Spaced review (~20 min, pehle session mein): minimal reproduction khud banao, Node mein `async/await` 3 lines mein bina dekhe likho
 
 ## Week 10 — Python data & files
-- [ ] Automate the Boring Stuff Ch. 4–6 (lists, dicts, strings)
-- [ ] **Deliverable:** script that parses JARVIS `docs/06_EXECUTION_PLAN.md` (this file) and prints task counts by status
+- [x] Automate the Boring Stuff (3rd ed.) Ch. 6–8 (lists, dicts, strings). Ch. 4 (Functions) already done
+- [x] **Deliverable:** script that parses JARVIS `docs/06_EXECUTION_PLAN.md` (this file) and prints task counts by status — ho gaya (14 Dec 2026): `plan_counts.py`, PR #1 merged
   - *Changed 1 Dec 2026:* the original target, Vionaut `docs/11_EXECUTION_PLAN.md`, was archived on 18 Nov. Vionaut is being rebuilt, and the old app moved to `~/Desktop/vionaut2`. This file has known markers and no R21 risk.
 
 ## Week 11 — Types, Pydantic, HTTP client
@@ -209,3 +209,4 @@
 | Week | Planned | What happened | Recovered? |
 |---|---|---|---|
 | 8 | Debugging deliverable + Gate | Pehla attempt (Vionaut) revert karna pada, deliverable TekPOS pe hua. Gate agle weekend (15 Nov) hua, pass. | Yes |
+| 10 | ABS Ch. 6–8 + `plan_counts.py` | Week 9 ke baad ~3 hafte laga (23 Nov → 14 Dec). Wajah: <apne words mein> | Yes |

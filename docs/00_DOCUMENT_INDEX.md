@@ -7,7 +7,7 @@
 ## 1. Current state pointer
 
 > **Phase:** 0 (Python + the agent loop)
-> **Week:** 10 (Week 9 complete, 23 Nov 2026)
+> **Week:** 11 (Week 10 complete, 14 Dec 2026)
 > **Active doc:** `06_EXECUTION_PLAN.md` → Week 10
 > **Next gate:** Week 14 — explain the full tool-call cycle (request → `tool_use` → dispatch → `tool_result`) bina code dekhe
 > **Repo:** `/Users/dakshgoel/Desktop/jarvis` · public from day one
