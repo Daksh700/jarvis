@@ -206,3 +206,27 @@ Crash Course CS ke 7 episodes dekhe — Binary/Numbers, RAM, CPU, CPU Instructio
 - Python mein indentation sirf chhote examples mein try ki hai, kisi badi file mein nahi.
 
 **Week 8 se connection:** Week 8 mein "Async in a Node server" wali confusion (event loop ka role, concurrent requests) ab kaafi close hui. 50 users + `readFileSync` ka example wahi cheez TekPOS ke server pe dikhata hai.
+
+---
+
+## Week 10 Complete — Dec 2026
+
+**ABS Ch. 6–8 + Ch. 10 + `plan_counts.py` + pehla PR**
+
+**Spaced review:** Week 9 ka timer/Promise wala sawal bina hint ke sahi bola: timer OS/background ginta hai, `r` resolve hai, aur `r("done")` call hone pe `await` ko `"done"` milta hai aur function wahin se aage chalta hai.
+
+**ABS numbering:** Plan ke docs mein chapter numbers ABS ke 2nd edition ke the, aur main 3rd edition padh raha hu. Isliye "Ch. 4–6 (lists, dicts, strings)" 3rd edition mein Ch. 6–8 nikla, aur Ch. 4 (Functions) pehle hi ho gaya tha. Files padhna Ch. 10 mein hai, Ch. 9 (regex) mein nahi.
+
+**Kya padha:** Strings (Ch. 8) se sirf wahi jo script ko chahiye tha: `startswith`, `strip`, `in`, slices, f-strings, `split`. Ch. 10 se `open()`, `with`, `read()` vs `readlines()`, aur ye ki har line ke end mein `\n` hota hai. Dicts (Ch. 7) se counts ka dict. Baaki (regex, pyperclip, Pig Latin, `shelve`, etc.) jaan-bujhke skip kiya.
+
+**`FileNotFoundError`:** Book ka example chalaya toh `FileNotFoundError: '/Users/dakshgoel/hello.txt'` aaya. Traceback ne path sahi dikhaya, par maine file `home.txt` naam se banayi thi, `hello.txt` nahi. Lesson: error mein file ka naam aur path pehle dekho, aur `ls` se match karo.
+
+**`plan_counts.py`:** `docs/06_EXECUTION_PLAN.md` padhke `[x] [~] [ ] [!] [-]` ke counts print karti hai. Pehle version mein `with open`, `for line in f`, `startswith('- [')`, `marker = stripped[2:5]` aur dict mein count tha. Review mein do kamzoriyan pakdi gayi, jo mujhe khud nahi dikhi thi: (1) `rstrip()` sirf right se hatata hai, toh indented marker lines chhoot jaati (`strip()` se fix hua), (2) `counts[marker] += 1` unknown marker pe `KeyError` se crash karta, aur chupchaap skip karna bhi galat hota kyunki count kam aata. Isliye `if marker in counts`, warna `WARNING` print hota hai. Variable ka naam `newline` bhi galat tha (wo stripped line hai), badal ke `stripped` kiya.
+
+**Verify:** Real file pe `grep -c` se har marker alag nikala: 54 / 5 / 58 / 0 / 2, script ka output wahi. Scratch file pe (normal, indented, `- [text](url)`): `[x]: 2` aur `WARNING: unknown marker [te in line: - [text](url) link`. Prediction mein sirf "warning aayega" bola tha, `[x]: 2` aur marker `[te` ka exact guess nahi kiya tha.
+
+**Git/PR:** Pehli baar `feat/plan-counts` branch, 2 commits, PR #1, squash merge (a922ad5). Surprise: `git pull` ne "Already up to date" bola aur `git branch -d` ne warning di ki branch main mein merge nahi hai, tab pata chala ki PR abhi merge nahi hua tha. Commits remote branch pe safe the. Lesson: merge ke baad `git log origin/main` ya `ls` se verify karo.
+
+**Abhi bhi confusing:** Koi specific confusion nahi. Ek cheez test nahi hui: script `docs/06_EXECUTION_PLAN.md` relative path use karti hai, toh alag folder se chalane pe kya hota hai dekha nahi.
+
+**Slip:** Week 9 ke baad ~3 hafte laga (23 Nov → 14 Dec). Wajah: Zooro-app.

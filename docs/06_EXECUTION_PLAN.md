@@ -209,4 +209,4 @@
 | Week | Planned | What happened | Recovered? |
 |---|---|---|---|
 | 8 | Debugging deliverable + Gate | Pehla attempt (Vionaut) revert karna pada, deliverable TekPOS pe hua. Gate agle weekend (15 Nov) hua, pass. | Yes |
-| 10 | ABS Ch. 6–8 + `plan_counts.py` | Week 9 ke baad ~3 hafte laga (23 Nov → 14 Dec). Wajah: <apne words mein> | Yes |
+| 10 | ABS Ch. 6–8 + `plan_counts.py` | Week 9 ke baad ~3 hafte laga (23 Nov → 14 Dec). Wajah: Zooro-app | Yes |
