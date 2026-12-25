@@ -7,7 +7,10 @@ authors = [
     { name = "Daksh Goel", email = "dakshgoel2006@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "httpx>=0.29.0",
+    "pydantic>=2.14.4",
+]
 
 [project.scripts]
 jarvis = "jarvis:main"
