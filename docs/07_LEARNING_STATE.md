@@ -29,16 +29,16 @@ Update **every week**, at the end of the session. Be brutally honest — an infl
 
 ---
 
-## Current state — last updated: **Week 10 (14 Dec 2026)** — Python data & files, pehla PR merged
+## Current state — last updated: **Week 11 (31 Dec 2026)** — first typed code: Pydantic, mypy, httpx, `list_prs.py`
 ### Foundations (Track 0)
 | Skill | Level | Notes |
 |---|---|---|
 | Terminal / shell | 🟡 | Pipes, redirection (`1>`/`2>`/`2>&1`), exit codes, `chmod`, `PATH` clear. Still shaky on: `PATH` modification. |
 | Bash scripting | 🟠 | Can read and write simple scripts. Knows `set -x`, `chmod +x`, `#!/bin/bash`. `status.sh` written and working. |
-| Git — daily commands | 🟡 | add/commit/push/branch/merge comfortable. Relative refs (`HEAD^`, `HEAD~3`) clear. Wk9: sirf Python files selectively `git add` kiye (docs alag), `git status` poori list padhke `.DS_Store` tracked hona pakda aur `git rm --cached` se untrack kiya. Wk10: pehli baar `feat/` branch, PR, squash merge. `git pull` ka "Already up to date" aur `git branch -d` ka warning dekhke pakda ki PR abhi merge nahi hua tha. |
+| Git — daily commands | 🟡 | add/commit/push/branch/merge comfortable. Relative refs (`HEAD^`, `HEAD~3`) clear. Wk9: sirf Python files selectively `git add` kiye (docs alag), `git status` poori list padhke `.DS_Store` tracked hona pakda aur `git rm --cached` se untrack kiya. Wk10: pehli baar `feat/` branch, PR, squash merge. `git pull` ka "Already up to date" aur `git branch -d` ka warning dekhke pakda ki PR abhi merge nahi hua tha. Wk11: second `feat/` branch, draft PR, squash merge (#2); verified the merge afterwards with `git pull` + `git log`. Checked that `.env` is ignored with `git status` and `git check-ignore -v .env`. |
 | Git — mental model | 🟡 | Commits as snapshots+pointers, branches as pointers clear. `reflog` vs `git log` understood. Rebase mental model solid. Still shaky: merge conflicts in complex scenarios. |
-| HTTP / REST | 🟡 | Status codes, headers, CORS clear (Vionaut endpoints curl se dekhe). Idempotency vague. |
-| Auth (JWT/OAuth/API keys) | 🟡 | Bearer token flow clear (Clerk secret → user → session → JWT → header, curl se verify). Clerk internals aur OAuth abhi nahi. Login (bcrypt compare + JWT) aur Bearer header check sahi padhe (Gate, Wk8). |
+| HTTP / REST | 🟡 | Status codes, headers, CORS clear (Vionaut endpoints curl se dekhe). Idempotency vague. Wk11: `httpx` `get`/`params`/`headers=`/`json()`; `raise_for_status()` must be called explicitly. Saw on a real private repo: no token gives 404 (not 401), a wrong token gives 401 even on a public repo. |
+| Auth (JWT/OAuth/API keys) | 🟡 | Bearer token flow clear (Clerk secret → user → session → JWT → header, curl se verify). Clerk internals aur OAuth abhi nahi. Login (bcrypt compare + JWT) aur Bearer header check sahi padhe (Gate, Wk8). Wk11: fine-grained GitHub token (read-only, one repo, with expiry) kept in `.env`, read with `os.environ.get`. |
 | Webhooks | 🟠 | Vionaut has one (Clerk→Svix); mechanism unclear |
 | SQL | 🟡 | SELECT/JOIN/GROUP BY, 3 TekPOS Prisma queries raw SQL mein compare kiye. Gap: indexes ka hands-on, query plans. |
 | Database concepts (indexes, transactions, ACID) | 🟡 | `$transaction` ka purpose clear (BEGIN/COMMIT/ROLLBACK). Interactive transaction ka default timeout 5000 ms — debugger se andar rukne pe expire hoti hai (Week 8). Indexes, ACID, N+1 conceptually covered, hands-on nahi.  `tx` (interactive transaction ka client) Gate mein miss hua, Tutor mein clear.|
@@ -58,9 +58,9 @@ Update **every week**, at the end of the session. Be brutally honest — an infl
 |---|---|---|
 | JavaScript / TypeScript | 🟡 | Ships React Native + Express; learned path-following with AI help  Gate (Wk8): `?.`, non-null `!`, `Promise<void>`, Node server mein `async` ka matlab — ye gaps the, Tutor mein clear kiye. Wk9: `await` pe function pause hota hai, Node nahi: ye khud explain kiya. Timer/Promise (`resolve`) ke andar kya hota hai, usme hint chahiye tha. |
 | React / React Native | 🟡 | Vionaut is live on Play Store |
-| Python | 🟠 | Wk9: ABS Ch. 1–3 type along. `'42' + 3` TypeError (JS chupke `"423"` banata), `input()` hamesha string, `/` float aur `//` integer, indentation hi block hai, `if/elif/else`, `for ... in range()`, `while`, `break`. Even-numbers loop khud likha, `uv run` se chalaya. `uv` = `npm` jaisa, venv = per-project `node_modules`, `pyproject.toml` (list) vs `uv.lock` (exact versions), `.venv` commit nahi hota. Wk10: ABS (3rd ed.) Ch. 6–8 aur Ch. 10 (`open`/`with`, `read` vs `readlines`). `plan_counts.py` khud likhi (`with open`, line pe loop, `strip`/`startswith`, dict se counts). Edge cases (indented lines, unknown marker pe `KeyError`) review mein pakde gaye, khud nahi soche. Gap: badi file mein indentation, `[build-system]` aur `[project.scripts]` ka matlab; script cwd-relative path use karti hai, alag folder se chalane pe kya hota hai test nahi kiya. |
+| Python | 🟠 | Wk9: ABS Ch. 1–3 type along. `'42' + 3` TypeError (JS chupke `"423"` banata), `input()` hamesha string, `/` float aur `//` integer, indentation hi block hai, `if/elif/else`, `for ... in range()`, `while`, `break`. Even-numbers loop khud likha, `uv run` se chalaya. `uv` = `npm` jaisa, venv = per-project `node_modules`, `pyproject.toml` (list) vs `uv.lock` (exact versions), `.venv` commit nahi hota. Wk10: ABS (3rd ed.) Ch. 6–8 aur Ch. 10 (`open`/`with`, `read` vs `readlines`). `plan_counts.py` khud likhi (`with open`, line pe loop, `strip`/`startswith`, dict se counts). Edge cases (indented lines, unknown marker pe `KeyError`) review mein pakde gaye, khud nahi soche. Gap: badi file mein indentation, `[build-system]` aur `[project.scripts]` ka matlab; script cwd-relative path use karti hai, alag folder se chalane pe kya hota hai test nahi kiya. Wk11: skimmed Tutorial Ch. 4/8/9 in the REPL (default args evaluated once, `*args`/`**kwargs`, `try/except/else/finally`, classes, `self`, `@dataclass`). Self-reported shaky at the time: mutable-default prediction, truthiness of `[]`, class variable shared by instances. He says these are clear now; not re-tested yet (Week 12 spaced review). |
 | Async Python | 🔴 | |
-| Pydantic / type hints | 🔴 | |
+| Pydantic / type hints | 🟠 | Wk11: wrote `User`/`PullRequest` models (nested model, `model_validate`, extra keys ignored, `ValidationError`) and a typed `fetch_prs(repo: str, token: str | None) -> list[PullRequest]`. mypy: checks hints not runtime; top-level code is checked, an unannotated function body is skipped; it missed a variable that only existed inside an `if` (`UnboundLocalError`). Needed hints to find that bug and to restructure `headers`; not solo. Gap: `str | None` vs `= None` default in a model was not used in the final script. |
 | Bash | 🟠 | |
 | C / C++ (Arduino, ESP32) | 🔴 | Phase 4 |
 
@@ -133,3 +133,5 @@ Update **every week**, at the end of the session. Be brutally honest — an infl
 | Week 8 | Reading Claude-written code | — → 🟡 | Gate: 30 lines mein 6 N. Galat beliefs pakdi (guess vs asli), F12/hover se dekhna seekha. |
 | Week 9 | Python | 🔴 → 🟠 | ABS Ch. 1–3 type along, `uv` ko `npm` se map kiya, `even.py` khud likha aur `uv run` se chalaya, pehla Python commit. |
 | Week 10 | Python | 🟠 | ABS Ch. 6–8 + Ch. 10 type along, phir `plan_counts.py` bina copy-paste ke khud likhi (dict counters, `startswith`, `with open`), grep se verify, pehla PR merged. Level wahi, edge cases khud sochna baaki. |
+| Week 11 | Pydantic / type hints | 🔴 → 🟠 | Wrote Pydantic models and a typed `fetch_prs`, ran mypy on own machine, shipped `list_prs.py` (PR #2). Needed hints on the `if`-scope bug, so guided, not solo. |
+| Week 11 | Python | 🟠 | Skimmed Tutorial Ch. 4/8/9 in the REPL, predicting before running. Level unchanged: self-reported gaps not re-tested yet. |

@@ -17,6 +17,8 @@
 - Missing Semester 2026 L6: Packaging and Shipping Code (skipped in Week 6)
 - cron + `journalctl` (not covered in Week 6)
 - Clerk + Svix webhook and Arcjet deep dive (only surface level in Week 3)
+- Python Tutorial Ch. 5 (list comprehensions, `enumerate`, `zip`, sets), 9.2 (scopes), 9.5.1 (multiple inheritance), 9.8–9.10 (iterators, generators): skipped in Week 11
+- Pydantic Concepts beyond Models and Fields (validators, config, aliases): skipped in Week 11
 
 ---
 

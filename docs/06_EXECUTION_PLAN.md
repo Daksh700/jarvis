@@ -111,15 +111,18 @@
 - [x] **Deliverable:** script that parses JARVIS `docs/06_EXECUTION_PLAN.md` (this file) and prints task counts by status — ho gaya (14 Dec 2026): `plan_counts.py`, PR #1 merged
   - *Changed 1 Dec 2026:* the original target, Vionaut `docs/11_EXECUTION_PLAN.md`, was archived on 18 Nov. Vionaut is being rebuilt, and the old app moved to `~/Desktop/vionaut2`. This file has known markers and no R21 risk.
 
-## Week 11 — Types, Pydantic, HTTP client
-- [ ] Official Python Tutorial (skim end-to-end) — moved from Week 10 (didn't fit the 5h blocks)
-- [ ] Pydantic docs — Concepts section
-- [ ] mypy cheat sheet
-- [ ] httpx basics
-- [ ] **Deliverable:** typed script hitting GitHub API for open PRs on `Daksh700/jarvis` and `Daksh700/vionaut-app` (private repo, so read-only token from `.env`)
+## Week 11 — Types, Pydantic, HTTP client ✅
+- [x] Official Python Tutorial (skim) — time-boxed, scope cut. Done: Ch. 4 (functions), 8 (exceptions), 9 (classes, selected sections). Skipped: Ch. 5 and the rest → Next bucket (`IDEAS.md`)
+- [x] Pydantic docs — Models and Fields (tried in the REPL against the real GitHub API). Rest of Concepts → Next bucket
+- [x] mypy cheat sheet (Tutor chat); mypy also run on own machine against a copy of `plan_counts.py` and on `list_prs.py`
+- [x] httpx basics: `get`, `params`, `json()`, `headers=`, `raise_for_status()`
+- [x] **Deliverable:** typed script hitting GitHub API for open PRs on `Daksh700/jarvis` and `Daksh700/vionaut-app` (private repo, so read-only token from `.env`) — ho gaya (31 Dec 2026): `list_prs.py`, PR #2 merged
+  - *Changed 25 Dec 2026:* the Python Tutorial skim was not done end-to-end. The time-box was closed on purpose.
 
 ## Week 12 — asyncio
+- [ ] Spaced review (~20 min, first session): predict-and-explain the four shaky items from Week 11 — mutable default argument, truthiness of `[]`, class vs instance variable, `str | None` vs `= None` in a Pydantic model — and why `mypy` saying "Success" does not mean the code works
 - [ ] Using Asyncio in Python (Hattingh) — or asyncio docs + Real Python guide
+  - *Chosen for Week 12:* Real Python "Python's asyncio: A Hands-On Walkthrough" + Python docs "Coroutines and Tasks" + httpx "Async Support" page
 - [ ] **Deliverable:** async version of week 11 script, both repos fetched concurrently
 - [ ] Can explain: why `async` in Python differs from JS, what the event loop is, what the GIL means
 
@@ -210,3 +213,4 @@
 |---|---|---|---|
 | 8 | Debugging deliverable + Gate | Pehla attempt (Vionaut) revert karna pada, deliverable TekPOS pe hua. Gate agle weekend (15 Nov) hua, pass. | Yes |
 | 10 | ABS Ch. 6–8 + `plan_counts.py` | Week 9 ke baad ~3 hafte laga (23 Nov → 14 Dec). Wajah: Zooro-app | Yes |
+| 11 | Tutorial skim, Pydantic, mypy, httpx + `list_prs.py` | Took ~2.5 weeks after Week 10 (14 Dec → 31 Dec). Reason: busy at work. Tutorial skim was cut short (scope cut, rest in Next bucket). | Yes |

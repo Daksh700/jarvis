@@ -230,3 +230,27 @@ Crash Course CS ke 7 episodes dekhe — Binary/Numbers, RAM, CPU, CPU Instructio
 **Abhi bhi confusing:** Koi specific confusion nahi. Ek cheez test nahi hui: script `docs/06_EXECUTION_PLAN.md` relative path use karti hai, toh alag folder se chalane pe kya hota hai dekha nahi.
 
 **Slip:** Week 9 ke baad ~3 hafte laga (23 Nov → 14 Dec). Wajah: Zooro-app.
+
+---
+
+## Week 11 Complete — Dec 2026
+
+**Python Tutorial skim + Pydantic + mypy + httpx + `list_prs.py` (PR #2)**
+
+**Tutorial skim (time-boxed):** Did Ch. 4 (functions), Ch. 8 (exceptions) and Ch. 9 (classes) selectively, typing every example in the REPL after predicting the output. Skipped Ch. 5 and the rest (Next bucket). Main things: a default argument is evaluated once, so a mutable default like `L=[]` is shared between calls (fix: `L=None` and `if L is None`); a name is a label on a box: `x.append()` changes the box, `x = ...` moves the label (call by object reference); `*args` is a tuple and `**kwargs` is a dict; a loop `else` runs when there was no `break`; `try/except/else/finally`, specific `except` first, and `with` as a shortcut for `try/finally`; classes: `self`, `x.f()` is `Class.f(x)`, class variable vs instance variable, `@dataclass`, and `class User(BaseModel)` is plain inheritance.
+
+**Wrong guesses along the way:** the output of a mutable-default call, whether `[]` counts as false, thinking a class variable is created fresh for each instance, and mixing up `str | None` (the value may be None) with `= None` (the key may be missing).
+
+**Type hints and mypy:** Python ignores hints at runtime (`f("hello")` ran fine, `f.__annotations__` just shows them). mypy checks the hints before the code runs. Experiment on a copy of `plan_counts.py`: untyped gave `Success: no issues found`; a wrong hint `dict[str, str]` gave 5 `dict-item` errors and one `operator` error at `+= 1`. Learned: top-level code is checked and types are inferred, while the body of a function with no annotations is skipped. mypy saying `Success` did not catch a bug where `r` was created inside an `if` (`UnboundLocalError` at runtime): mypy checks types, not whether a variable is assigned on every path.
+
+**httpx and Pydantic:** `httpx.get`, `params=`, `r.json()`, `headers=`, and `raise_for_status()` has to be called explicitly (404 raises `HTTPStatusError`). `/pulls` with no PRs returns `[]` with 200, which is not an error. Pydantic: `BaseModel`, `model_validate`, `model_dump`, extra keys are ignored, `"true"` becomes `True`, `ValidationError` messages, nested models, `Field(gt=0)`.
+
+**GitHub token:** fine-grained, only `vionaut-app`, `Pull requests: Read`, with an expiry, kept in `.env`. Checked it is ignored with `git status` and `git check-ignore -v .env`. Found by running it: without a token a private repo gives 404 (not 401), and with a wrong token even the public repo gives 401. The token is read with `os.environ.get("GITHUB_TOKEN")`, which returns `str | None`, the same type as the `token` parameter of `fetch_prs`.
+
+**`list_prs.py`:** `fetch_prs(repo: str, token: str | None) -> list[PullRequest]`, a loop over both repos, per-repo 404/401 messages, `0 open PRs`, and one line per PR. Mistakes in my first versions: no `return`, `repo` used as a URL, `fetch_prs()` called without arguments, no `raise_for_status()`, and the whole request inside `if token is not None:`, so `r` did not exist without a token. I also printed and re-raised inside the function, so the loop never got to continue with the next repo. Fixed by building the `headers` dict first, making one request outside the `if`, and handling the error in the loop.
+
+**Verified by running:** mypy clean. Valid token: `jarvis` lists PR #2 and `vionaut-app` prints `0 open PRs`. Wrong token: 401 on both. No token: `jarvis` lists PR #2 and `vionaut-app` gives 404. After the squash merge (669c892) `jarvis` shows `0 open PRs`, as expected.
+
+**Still confusing:** nothing specific right now. The shaky items from above feel clear, but I have not re-tested them. Not covered by the script: more than one page of PRs (pagination), network errors, a `ValidationError` on unexpected JSON, and the exit code stays 0 when a repo fails.
+
+**Slip:** ~2.5 weeks after Week 10 (14 Dec → 31 Dec). Reason: busy at work.
